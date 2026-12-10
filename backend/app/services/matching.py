@@ -8,11 +8,15 @@
 - 每条结论都附带岗位原文
 """
 import re
-from datetime import date
+from datetime import date, datetime
 
 from ..models import Job, Profile
 
 EDU_RANK = {"博士": 4, "硕士": 3, "研究生": 3, "本科": 2, "学士": 2, "大专": 1, "专科": 1, "高中": 0}
+
+# 择业期：央国企口径不统一，保守按 24 个月。只用于「校招能不能报」的粗判，
+# 最终仍以原公告「招聘对象」条款为准（见 UI 的“以原公告为准”提示）。
+FRESH_WINDOW_MONTHS = 24
 
 MAJOR_GROUPS = [
     ["市场营销", "市场营", "营销", "工商管理", "电子商务", "电商", "运营", "广告", "新闻", "传播", "新媒体"],
@@ -105,6 +109,32 @@ def _age_from_birth(birth_date: str | None) -> int | None:
     return age
 
 
+def graduate_identity(profile: dict) -> tuple[str, str]:
+    """把「毕业时间 + 应届标记」折算成招聘口径的身份，返回 (身份, 依据)。
+
+    身份 ∈ 在校生 / 应届 / 择业期内 / 往届 / 未知
+    说明：择业期按 24 个月粗判，只用于「校招能不能报」，最终以原公告为准。
+    """
+    raw = (profile.get("graduation_month") or "")[:7]
+    if not raw:
+        return "未知", "你的毕业时间未填写"
+    try:
+        grad = datetime.strptime(raw, "%Y-%m")
+    except ValueError:
+        return "未知", f"毕业时间「{raw}」无法解析"
+
+    today = date.today()
+    if (grad.year, grad.month) > (today.year, today.month):
+        return "在校生", f"预计 {raw} 毕业"
+    months = (today.year - grad.year) * 12 + (today.month - grad.month)
+    if profile.get("is_fresh_graduate"):
+        return "应届", f"{raw} 毕业，档案标注为应届"
+    if months <= FRESH_WINDOW_MONTHS:
+        return "择业期内", f"{raw} 毕业，未超过 {FRESH_WINDOW_MONTHS} 个月择业期"
+    return "往届", f"{raw} 毕业，已超过 {FRESH_WINDOW_MONTHS} 个月择业期"
+
+
+
 def match_job(profile: Profile | None, job: Job) -> dict:
     p = profile_to_dict(profile)
     reasons: list[dict] = []
@@ -148,17 +178,37 @@ def match_job(profile: Profile | None, job: Job) -> dict:
     else:
         add("专业", "FAIL", job.major_requirement, p.get("major"), f"岗位原文：{job.major_requirement}")
 
-    # 3. 招聘对象
+    # 3. 招聘对象（必须看用户真实身份，不能写死“应届/在校生”）
+    identity, identity_reason = graduate_identity(p)
     rt = (job.recruit_type or "").strip()
     if not rt:
-        add("招聘对象", "UNKNOWN", "未获取", "应届" if p.get("is_fresh_graduate") else "未填写",
-            "岗位招聘类型未获取", miss="岗位招聘类型（校招/社招/实习）")
+        add("招聘对象", "UNKNOWN", "未获取", identity,
+            "岗位招聘类型未获取（公开摘要缺失）", miss="岗位招聘类型（校招/社招/实习）")
+    elif "实习" in rt:
+        if identity in ("在校生", "应届"):
+            add("招聘对象", "PASS", rt, identity, f"岗位原文：招聘类型「{rt}」；你：{identity_reason}")
+        else:
+            add("招聘对象", "UNKNOWN", rt, identity,
+                f"岗位原文：招聘类型「{rt}」，实习岗通常限在校生；你：{identity_reason}",
+                miss="实习岗是否接受已毕业者")
+    elif "校招" in rt or "应届" in rt:
+        if identity in ("在校生", "应届", "择业期内"):
+            add("招聘对象", "PASS", rt, identity, f"岗位原文：招聘类型「{rt}」；你：{identity_reason}")
+        elif identity == "往届":
+            add("招聘对象", "FAIL", rt, identity,
+                f"岗位原文：招聘类型「{rt}」，面向应届毕业生；你：{identity_reason}")
+        else:
+            add("招聘对象", "UNKNOWN", rt, identity,
+                f"岗位原文：招聘类型「{rt}」；{identity_reason}", miss="你的应届 / 往届身份")
     elif "社招" in rt:
-        add("招聘对象", "FAIL", rt, "应届 / 在校生", f"岗位原文：招聘类型「{rt}」，面向有工作经验者")
-    elif any(k in rt for k in ("校招", "实习", "应届")):
-        add("招聘对象", "PASS", rt, "应届 / 在校生", f"岗位原文：招聘类型「{rt}」")
+        if identity == "往届":
+            add("招聘对象", "PASS", rt, identity, f"岗位原文：招聘类型「{rt}」；你：{identity_reason}")
+        else:
+            add("招聘对象", "FAIL", rt, identity,
+                f"岗位原文：招聘类型「{rt}」，面向有工作经验者；你：{identity_reason}")
     else:
-        add("招聘对象", "UNKNOWN", rt, "应届 / 在校生", f"岗位原文：招聘类型「{rt}」", miss="岗位是否接受应届")
+        add("招聘对象", "UNKNOWN", rt, identity,
+            f"岗位原文：招聘类型「{rt}」", miss="岗位是否接受应届 / 往届")
 
     # 4. 毕业年份
     if job.graduation_year:

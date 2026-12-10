@@ -114,3 +114,51 @@ def test_evidence_always_attached():
     assert result["reasons"]
     for reason in result["reasons"]:
         assert reason["evidence"]
+
+
+# ---------- 招聘对象：必须按用户真实身份判，不能写死“应届/在校生” ----------
+
+def graduate_profile(**overrides):
+    """2022-06 毕业、非应届 —— 已过择业期。"""
+    return profile(graduation_month="2022-06", is_fresh_graduate=False, **overrides)
+
+
+def test_campus_recruit_fails_for_graduate():
+    """往届 + 校招 → 不能判“可报名”（修复前漏掉的组合）。"""
+    result = match_job(graduate_profile(), job(recruit_type="校招"))
+    assert result["verdict"] == "NOT_ELIGIBLE"
+    reason = next(r for r in result["reasons"] if r["condition"] == "招聘对象")
+    assert reason["status"] == "FAIL"
+    assert "往届" in reason["user_value"]
+
+
+def test_social_recruit_ok_for_graduate():
+    """往届 + 社招 → 招聘对象应 PASS。"""
+    result = match_job(graduate_profile(), job(recruit_type="社招"))
+    reason = next(r for r in result["reasons"] if r["condition"] == "招聘对象")
+    assert reason["status"] == "PASS"
+    assert result["verdict"] == "ELIGIBLE"
+
+
+def test_campus_recruit_ok_for_fresh():
+    """应届 + 校招 → PASS（原行为不变）。"""
+    result = match_job(profile(), job(recruit_type="校招"))
+    reason = next(r for r in result["reasons"] if r["condition"] == "招聘对象")
+    assert reason["status"] == "PASS"
+    assert result["verdict"] == "ELIGIBLE"
+
+
+def test_internship_ok_for_student():
+    """在校生（2027 届）+ 实习 → PASS。"""
+    result = match_job(profile(graduation_month="2027-06", is_fresh_graduate=False), job(recruit_type="实习"))
+    reason = next(r for r in result["reasons"] if r["condition"] == "招聘对象")
+    assert reason["status"] == "PASS"
+    assert result["verdict"] == "ELIGIBLE"
+
+
+def test_internship_uncertain_for_graduate():
+    """往届 + 实习 → UNKNOWN（需确认）。"""
+    result = match_job(graduate_profile(), job(recruit_type="实习"))
+    reason = next(r for r in result["reasons"] if r["condition"] == "招聘对象")
+    assert reason["status"] == "UNKNOWN"
+    assert result["verdict"] == "UNCERTAIN"
