@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "source": "https://www.zhidianmijin.com.cn",
+    "collected_at": "2026-12-09T19:30:59+08:00",
+    "mode": "public-unauthenticated",
+    "pages": [
+      {
+        "page": "/",
+        "label": "首页精选",
+        "job_count": 45
+      },
+      {
+        "page": "/jobs",
+        "label": "岗位列表首屏",
+        "job_count": 20
+      }
+    ],
+    "total_unique_jobs": 54,
+    "coverage_note": "仅采集未登录公开可见页面（/ 与 /jobs 首屏）。站点岗位总量约 4444 页 × 20 条；第 2 页起及岗位详情需登录，本数据未包含完整详情字段。"
+  },
+  "jobs": [
+    {
+      "source_job_id": "8b79fc09-80fe-8d38-dfc7-dfdb89ae913e",
+      "title": "资深质量工程师(J34553)",
+      "deadline_kind": "exact",
+      "location": "江苏省·南通市",
+      "company": "招商局船舶工业集团",
+      "company_nature": "央企",
+      "source_policy_class": "official",
+      "deadline": "2027-12-31",
+      "education": "本科",
+      "major_requirement": "1.本科及以上学历, 工科, 审计, 合规",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/8b79fc09-80fe-8d38-dfc7-dfdb89ae913e"
+    },
+    {
+      "source_job_id": "29f09bee-71c6-d323-973e-782126c7edbf",
+      "title": "达人运营实习生 - 抖音电商运营",
+      "deadline_kind": "open_ended",
+      "location": "上海, 杭州",
+      "company": "抖音",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "本科及以上学历在读, 电商, 市场营销, 数据分析, 新传",
+      "recruit_type": "实习",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/29f09bee-71c6-d323-973e-782126c7edbf"
+    },
+    {
+      "source_job_id": "534da95d-b5d5-3a07-f9d7-6089ba0123bf",
+      "title": "法务副经理(J13166)",
+      "deadline_kind": "exact",
+      "location": "北京市",
+      "company": "上海实业(集团)有限公司",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-31",
+      "education": "本科",
+      "major_requirement": "1.本科及以上学历, 法律",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/534da95d-b5d5-3a07-f9d7-6089ba0123bf"
+    },
+    {
+      "source_job_id": "ea3ba292-1b28-244e-7126-2ae22040b1ef",
+      "title": "法务副经理(J13166)",
+      "deadline_kind": "exact",
+      "location": "北京市",
+      "company": "上海医药",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-31",
+      "education": "本科",
+      "major_requirement": "1.本科及以上学历, 法律",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/ea3ba292-1b28-244e-7126-2ae22040b1ef"
+    },
+    {
+      "source_job_id": "b32298bc-96f0-653d-fc06-f4b8f1cfcd3d",
+      "title": "项目经理",
+      "deadline_kind": "exact",
+      "location": "杭州市",
+      "company": "杭州水处理技术研究开发中心有限公司",
+      "company_nature": "央企",
+      "source_policy_class": "official",
+      "deadline": "2027-03-09",
+      "education": "本科",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/b32298bc-96f0-653d-fc06-f4b8f1cfcd3d"
+    },
+    {
+      "source_job_id": "0ee927cb-ff8b-1406-3b39-1abd4e6e43c0",
+      "title": "食安管理岗(J13461)",
+      "deadline_kind": "open_ended",
+      "location": "河南省·郑州市",
+      "company": "蜜雪冰城",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "1.本科及以上学历, 食品科学与工程, 食品加工与安全, 食品类相关专业, 法律",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/0ee927cb-ff8b-1406-3b39-1abd4e6e43c0"
+    },
+    {
+      "source_job_id": "0f150b21-8da9-fe1d-8241-85708efc98b8",
+      "title": "食品安全岗（体系法规方向）(J13463)",
+      "deadline_kind": "open_ended",
+      "location": "河南省·郑州市",
+      "company": "蜜雪冰城",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "1.本科及以上学历, 食品质量与安全, 食品科学与工程, 食品类相关专业, 法律, 合规",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/0f150b21-8da9-fe1d-8241-85708efc98b8"
+    },
+    {
+      "source_job_id": "16585e16-2dc3-5192-d0aa-8d662e9e7a6f",
+      "title": "工程监理岗(J13524)",
+      "deadline_kind": "open_ended",
+      "location": "河南省·郑州市",
+      "company": "蜜雪冰城",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "1. 本科及以上, 工程管理, 土木工程, 建筑装饰工程技术, 材料, 土木, 建筑",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/16585e16-2dc3-5192-d0aa-8d662e9e7a6f"
+    },
+    {
+      "source_job_id": "2a6d7dc2-34fa-fe57-c610-97a736fc7da3",
+      "title": "文苑-保洁员",
+      "deadline_kind": "open_ended",
+      "location": "上海市·青浦区",
+      "company": "东原仁知城市运营服务集团股份有限公司",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/2a6d7dc2-34fa-fe57-c610-97a736fc7da3"
+    },
+    {
+      "source_job_id": "37c399cd-cb4c-7738-3a44-329b02e63eb3",
+      "title": "生产数据管理岗",
+      "deadline_kind": "open_ended",
+      "location": "重庆市",
+      "company": "华峰集团",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "财务",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/37c399cd-cb4c-7738-3a44-329b02e63eb3"
+    },
+    {
+      "source_job_id": "3d849cfc-fd13-dddc-3a78-62fa335aef35",
+      "title": "2027 Early Career - Electronic Systems Engineer - Software",
+      "deadline_kind": "open_ended",
+      "location": "北京",
+      "company": "康明斯中国",
+      "company_nature": "外企",
+      "source_policy_class": "official",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/3d849cfc-fd13-dddc-3a78-62fa335aef35"
+    },
+    {
+      "source_job_id": "42876249-56f8-4420-85fe-3f48fd7962ab",
+      "title": "Admin",
+      "deadline_kind": "open_ended",
+      "location": "北京市",
+      "company": "日立能源(中国)有限公司",
+      "company_nature": "外企",
+      "source_policy_class": "official",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/42876249-56f8-4420-85fe-3f48fd7962ab"
+    },
+    {
+      "source_job_id": "43691c91-aa65-5c36-763a-6a81ddd2089b",
+      "title": "（高级）医学信息沟通代表-济南(J13237)",
+      "deadline_kind": "open_ended",
+      "location": "浙江省·绍兴市",
+      "company": "上海实业(集团)有限公司",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "1. 本科及以上学历, 医药, 生物",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/43691c91-aa65-5c36-763a-6a81ddd2089b"
+    },
+    {
+      "source_job_id": "45873fd3-6b31-b07f-dae8-470c7637d15a",
+      "title": "新零售经理(J11223)",
+      "deadline_kind": "open_ended",
+      "location": "上海市·长宁区",
+      "company": "报喜鸟控股股份有限公司",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/45873fd3-6b31-b07f-dae8-470c7637d15a"
+    },
+    {
+      "source_job_id": "49545a5e-8901-5329-8656-f8bcbe03c355",
+      "title": "蜜雪总部旗舰店茶饮师(J13310)",
+      "deadline_kind": "open_ended",
+      "location": "河南省·郑州市",
+      "company": "蜜雪冰城",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/49545a5e-8901-5329-8656-f8bcbe03c355"
+    },
+    {
+      "source_job_id": "4cd4e319-8d86-9aa4-8015-0565d5a33971",
+      "title": "营销设计岗（空间设计）(J13520)",
+      "deadline_kind": "open_ended",
+      "location": "河南省·郑州市",
+      "company": "蜜雪冰城",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "材料, 建筑",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/4cd4e319-8d86-9aa4-8015-0565d5a33971"
+    },
+    {
+      "source_job_id": "55a8ee90-b04d-57ff-cfef-e854f7c64268",
+      "title": "食品安全岗（食安标准方向）(J13462)",
+      "deadline_kind": "open_ended",
+      "location": "河南省·郑州市",
+      "company": "蜜雪冰城",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "major_requirement": "食品加工安全, 食品质量与安全, 食品工程, 化学, 生物, 食品相关专业, 法律",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/55a8ee90-b04d-57ff-cfef-e854f7c64268"
+    },
+    {
+      "source_job_id": "58a4c382-0128-1e74-7c17-f3c0dbb073de",
+      "title": "设备技术岗",
+      "deadline_kind": "open_ended",
+      "location": "重庆市",
+      "company": "华峰集团",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "本科及以上学历, 机械, 自动化, 电气工程或, 电气",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/58a4c382-0128-1e74-7c17-f3c0dbb073de"
+    },
+    {
+      "source_job_id": "68d73d74-387e-6097-3c41-e319bbc6d753",
+      "title": "采购工程师",
+      "deadline_kind": "open_ended",
+      "location": "四川省·成都市",
+      "company": "纵横股份",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "education": "本科",
+      "major_requirement": "本科及以上学历, 机械工程, 电子工程, 航空航天, 材料科学, 供应链管理, 具备CPSM, CPM, 采购专业, 通信, 机械, 材料, 复合材料, 财务, 供应链",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/68d73d74-387e-6097-3c41-e319bbc6d753"
+    },
+    {
+      "source_job_id": "96b96118-8d46-f11f-a274-9bd6ad60946b",
+      "title": "Intern",
+      "deadline_kind": "open_ended",
+      "location": "全国",
+      "company": "日立能源(中国)有限公司",
+      "company_nature": "外企",
+      "source_policy_class": "official",
+      "recruit_type": "社招",
+      "publish_date": "2026-12-09",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/96b96118-8d46-f11f-a274-9bd6ad60946b"
+    },
+    {
+      "source_job_id": "f7231d22-e19d-bd94-7d1f-755728b91f8b",
+      "title": "纪检监察主管(J34271)",
+      "location": "山东省·青岛市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/cf54c55a-bf1d-e339-9309-f475cb66744e"
+    },
+    {
+      "source_job_id": "e13b7d92-2b6a-e9e6-3676-bc42f3430215",
+      "title": "船舶智能化专业团队负责人(J34525)",
+      "location": "江苏省·南通市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/e13b7d92-2b6a-e9e6-3676-bc42f3430215"
+    },
+    {
+      "source_job_id": "2acc86fe-d4e5-c78a-db82-b8da658a11f2",
+      "title": "商务合同与报价测算岗（P3—P5）(J49478)",
+      "location": "北京市, 沙特阿拉伯, 塞尔维亚, 埃塞俄比亚, 肯尼亚, 柬埔寨, 乌干达, 哥伦比亚, 斯里兰卡",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/c70ec5a8-e08a-5ea6-d093-30eeaf11d1f7"
+    },
+    {
+      "source_job_id": "115a5b86-6031-d567-1055-645b98718acc",
+      "title": "项目策划与投标立项岗（P3—P5）(J49477)",
+      "location": "北京市, 沙特阿拉伯, 塞尔维亚, 埃塞俄比亚, 肯尼亚, 柬埔寨, 乌干达, 哥伦比亚, 斯里兰卡",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/115a5b86-6031-d567-1055-645b98718acc"
+    },
+    {
+      "source_job_id": "233307c8-7a75-59bf-0283-c43b9248eee7",
+      "title": "采购分包与供应链岗（P3—P5）(J49480)",
+      "location": "北京市, 沙特阿拉伯, 塞尔维亚, 埃塞俄比亚, 肯尼亚, 柬埔寨, 乌干达, 哥伦比亚, 斯里兰卡",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/233307c8-7a75-59bf-0283-c43b9248eee7"
+    },
+    {
+      "source_job_id": "5b94accc-7b2d-68fe-c6a5-6a267cbc331e",
+      "title": "财险厦门_实习生",
+      "location": "福建省·厦门市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/1d31e2e2-2983-5e47-7178-fc1d382adb7b"
+    },
+    {
+      "source_job_id": "1574d7de-ec05-e09b-9b1d-dc04671cfcff",
+      "title": "太平资本—销售管理岗",
+      "location": "北京市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/1574d7de-ec05-e09b-9b1d-dc04671cfcff"
+    },
+    {
+      "source_job_id": "29f65c0a-add8-0d7c-fe88-9aed72f48baa",
+      "title": "财险宁波-消保部/理赔客服部-消保服务辅助岗",
+      "location": "浙江省·宁波市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/29f65c0a-add8-0d7c-fe88-9aed72f48baa"
+    },
+    {
+      "source_job_id": "5bc146ff-d70f-8cab-de83-eeb300f5280b",
+      "title": "人保寿险-山东分公司-销售条线-威海中支文登营销服务部主要负责人-2027年单独聘用(J81065)",
+      "location": "山东省·威海市·文登区",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/38a46f46-cdac-b5bd-baa8-b66788918c44"
+    },
+    {
+      "source_job_id": "f459684a-2a49-b7ba-60b9-ac3435b63b6b",
+      "title": "人保寿险-山东分公司-销售条线-烟台中心支公司高级主管-2027年单独聘用(J81063)",
+      "location": "山东省·烟台市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/f459684a-2a49-b7ba-60b9-ac3435b63b6b"
+    },
+    {
+      "source_job_id": "1edbcafe-e93d-99c9-f951-e8d2b587d401",
+      "title": "人保寿险-山东分公司-销售条线-潍坊城区本部组训-2027年单独聘用(J81064)",
+      "location": "山东省·潍坊市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/1edbcafe-e93d-99c9-f951-e8d2b587d401"
+    },
+    {
+      "source_job_id": "855edafc-f7fc-691f-5ba1-5cb0eccaf8d6",
+      "title": "保洁员(J29910)",
+      "location": "全国",
+      "education": "不限",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/712666ab-9a71-b67a-13be-8434a0a4f4f9"
+    },
+    {
+      "source_job_id": "67f1744d-8378-0e17-9411-0683175b8abe",
+      "title": "客服管家岗（专属）(J29922)",
+      "location": "全国, 浙江省·舟山市",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/67f1744d-8378-0e17-9411-0683175b8abe"
+    },
+    {
+      "source_job_id": "d372a21d-e63c-8b68-0083-57880e7c6c8c",
+      "title": "保洁员(J29905)",
+      "location": "全国",
+      "education": "不限",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/d372a21d-e63c-8b68-0083-57880e7c6c8c"
+    },
+    {
+      "source_job_id": "c4740537-4176-3973-75e7-8557b1af6596",
+      "title": "投资交易岗",
+      "location": "深圳市-福田区",
+      "education": "硕士",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/ebb12dbd-a63a-4552-ba65-c51b446b617e"
+    },
+    {
+      "source_job_id": "37deee1b-232f-e538-e96d-76acd2333fd2",
+      "title": "做市策略开发岗(做市交易系统开发岗)",
+      "location": "北京市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/37deee1b-232f-e538-e96d-76acd2333fd2"
+    },
+    {
+      "source_job_id": "89eee239-3a39-7054-8f87-6fe3c91e5eae",
+      "title": "做市交易岗",
+      "location": "北京市",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/89eee239-3a39-7054-8f87-6fe3c91e5eae"
+    },
+    {
+      "source_job_id": "cbd850aa-246d-aa51-349d-68262bd9f481",
+      "title": "电驱电控方向负责人",
+      "location": "长沙市",
+      "education": "硕士",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/627617a3-fe74-13ae-b5c4-13d7d9c1ef0a"
+    },
+    {
+      "source_job_id": "68173baa-72dc-7fe2-8da7-0f0c74f92c46",
+      "title": "智能感知工程师",
+      "location": "长沙市",
+      "education": "硕士",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/68173baa-72dc-7fe2-8da7-0f0c74f92c46"
+    },
+    {
+      "source_job_id": "e1a43a58-11ab-3dff-261f-45ce38244b60",
+      "title": "臂架智能规划及控制工程师",
+      "location": "长沙市",
+      "education": "硕士",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/e1a43a58-11ab-3dff-261f-45ce38244b60"
+    },
+    {
+      "source_job_id": "7aa9a8be-fcaa-7516-acea-b84b1469c1c2",
+      "title": "社交策略运营实习生 - 抖音社交与互动",
+      "location": "深圳",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/aa26448a-c9d5-b2ba-0102-cebf739101cc"
+    },
+    {
+      "source_job_id": "23f5288c-a874-3554-2c15-2ab1ef0fc0f1",
+      "title": "用户产品实习生 - 抖音音乐",
+      "location": "北京",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/23f5288c-a874-3554-2c15-2ab1ef0fc0f1"
+    },
+    {
+      "source_job_id": "1b666920-ff8b-fbe1-fe41-16cd38589214",
+      "title": "大模型测试开发实习生 - 火山方舟",
+      "location": "上海, 杭州, 北京",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/d502a55c-5891-7067-0db7-ed684afd397a"
+    },
+    {
+      "source_job_id": "05746ee8-706f-f323-3bdd-7046a0a3ef01",
+      "title": "AI Agent/平台研发测试实习生 - 集团信息系统",
+      "location": "北京, 上海",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/05746ee8-706f-f323-3bdd-7046a0a3ef01"
+    },
+    {
+      "source_job_id": "09977fbb-8e14-4b19-f180-67774a76e9e2",
+      "title": "医疗评估运营实习生（自动评估应用方向） - AI数据与安全",
+      "location": "北京",
+      "education": "本科",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/09977fbb-8e14-4b19-f180-67774a76e9e2"
+    },
+    {
+      "source_job_id": "6d21e737-8341-f223-b299-7e3332f05a47",
+      "title": "车间班长岗(J69507)",
+      "deadline_kind": "exact",
+      "location": "内蒙古自治区·呼和浩特市",
+      "company": "内蒙古蒙牛乳业(集团)股份有限公司",
+      "company_nature": "央企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "education": "大专",
+      "recruit_type": "社招",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/6d21e737-8341-f223-b299-7e3332f05a47"
+    },
+    {
+      "source_job_id": "825fad2f-7f02-f252-00c5-072e8f99db32",
+      "title": "安全生产管理员",
+      "deadline_kind": "exact",
+      "location": "黄冈市, 黄梅县濯港镇濯港镇十里",
+      "company": "湖北康宏粮油食品有限公司",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "4000-5000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/825fad2f-7f02-f252-00c5-072e8f99db32"
+    },
+    {
+      "source_job_id": "b4fe33a5-28dc-103b-0f16-416831603131",
+      "title": "生产制药技术员",
+      "deadline_kind": "exact",
+      "location": "黄冈市, 黄梅县小池镇临港产业园小池镇沿江路108号",
+      "company": "湖北亿诺瑞生物制药有限公司",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "3000-4000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/b4fe33a5-28dc-103b-0f16-416831603131"
+    },
+    {
+      "source_job_id": "4d98c7bf-6a3b-0148-660f-77f7b13ef795",
+      "title": "普工",
+      "deadline_kind": "exact",
+      "location": "武汉市, 九康大道附近",
+      "company": "湖北三环汽车电器有限公司",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "5000-7000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/4d98c7bf-6a3b-0148-660f-77f7b13ef795"
+    },
+    {
+      "source_job_id": "6338b2ae-b424-36f7-96ac-e94573781735",
+      "title": "总装",
+      "deadline_kind": "exact",
+      "location": "武汉市, 东风奕派汽车科技公司6号门",
+      "company": "东风汽车集团股份有限公司乘用车公司",
+      "company_nature": "央企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "5000-7000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/6338b2ae-b424-36f7-96ac-e94573781735"
+    },
+    {
+      "source_job_id": "d7e0e15e-1fc4-2ed6-a6bc-c66c217dea60",
+      "title": "OQC巡检",
+      "deadline_kind": "exact",
+      "location": "武汉市, 流芳园横路8号",
+      "company": "武汉天马微电子有限公司",
+      "company_nature": "央企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "5000-7000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/d7e0e15e-1fc4-2ed6-a6bc-c66c217dea60"
+    },
+    {
+      "source_job_id": "f5a500aa-4f6c-19c1-d2a1-4441d656e56e",
+      "title": "冲压",
+      "deadline_kind": "exact",
+      "location": "武汉市, 云峰大道8号",
+      "company": "岚图汽车科技有限公司",
+      "company_nature": "央企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "5000-7000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/f5a500aa-4f6c-19c1-d2a1-4441d656e56e"
+    },
+    {
+      "source_job_id": "1205b038-9655-938a-b766-d29ea4a5c43f",
+      "title": "营业员",
+      "deadline_kind": "exact",
+      "location": "恩施土家族苗族自治州, 凤翔大道",
+      "company": "中百(来凤)购物中心有限公司",
+      "company_nature": "国企",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "3000-4000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/1205b038-9655-938a-b766-d29ea4a5c43f"
+    },
+    {
+      "source_job_id": "3fb9cbb3-4607-38de-818a-ef1dd85ccf3e",
+      "title": "仓储分拣操作员",
+      "deadline_kind": "exact",
+      "location": "武汉市, 高桥三路211号京东亚洲一号华中仓储2号库房1楼",
+      "company": "京东物流运输有限公司",
+      "company_nature": "民营企业",
+      "source_policy_class": "official",
+      "deadline": "2026-12-09",
+      "salary": "5000-7000元/月",
+      "source_url": "https://www.zhidianmijin.com.cn/jobs/3fb9cbb3-4607-38de-818a-ef1dd85ccf3e"
+    }
+  ]
+}
