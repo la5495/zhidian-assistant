@@ -1,0 +1,64 @@
+name: test-build-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend deps
+        run: pip install -r backend/requirements.txt
+
+      - name: Run backend tests
+        run: python -m pytest test/backend -q
+        env:
+          DEEPSEEK_API_KEY: ""
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+
+      - name: Build frontend
+        run: |
+          cd front
+          npm ci
+          npm run build
+
+      - name: Build docker image
+        run: docker build -t zdmj:${{ github.sha }} .
+
+  deploy:
+    needs: test-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync source to ModelScope Studio
+        env:
+          MS_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
+          MS_STUDIO: ${{ secrets.MODELSCOPE_STUDIO }} # 形如 owner/repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git remote add modelscope "https://oauth2:${MS_TOKEN}@www.modelscope.cn/studios/${MS_STUDIO}.git"
+          git push modelscope HEAD:master
+
+      - name: Trigger ModelScope rebuild
+        env:
+          MS_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
+          MS_STUDIO: ${{ secrets.MODELSCOPE_STUDIO }}
+        run: |
+          curl -fsS -X POST "https://modelscope.cn/openapi/v1/studios/${MS_STUDIO}/deploy" \
+            -H "Authorization: Bearer ${MS_TOKEN}"

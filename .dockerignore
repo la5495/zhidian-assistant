@@ -1,0 +1,23 @@
+# 禁止把密钥、数据库、虚拟环境打进镜像
+backend/.env
+backend/.venv
+backend/app.db
+backend/uploads/
+backend/static/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+
+# 前端依赖与构建产物（镜像内会重新构建）
+front/node_modules/
+front/dist/
+
+# 测试与原型产物
+test/.pw-browsers/
+test/_diag/
+原型图/预览图/
+
+.git/
+.github/
+.DS_Store
+Thumbs.db
