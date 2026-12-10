@@ -81,5 +81,8 @@ jobs:
             exit 0
           fi
           sleep 90
-          curl -fsS "${LIVE_URL}/health" | tee /tmp/health.json
+          # 魔搭网关会拦截默认 curl UA，这里必须带浏览器 UA
+          curl -fsS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+            "${LIVE_URL}/health" | tee /tmp/health.json
+          grep -q '"commit":"dev"' /tmp/health.json && echo "::warning::GIT_SHA 未设置，/health 返回 dev"
           grep -q "${GITHUB_SHA:0:7}" /tmp/health.json && echo "线上 commit 已更新" || echo "::warning::线上 commit 未更新，请手动检查"

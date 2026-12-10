@@ -162,6 +162,16 @@ curl -X POST "https://modelscope.cn/openapi/v1/studios/<owner>/<repo>/deploy" \
 - README 与提交材料中注明：**线上版本 = commit `<sha>`**
 - 建议在导航栏或页脚展示版本号（如 `v1.0.0 · <short sha>`）
 
+**魔搭上的落地方式：**
+
+1. 在创空间 **Variables**（非 Secret）中设置 `GIT_SHA=<本次部署的 commit>`
+2. `/health` 会返回 `{"status":"ok","version":"1.0.0","commit":"<sha>"}`
+3. 把该 commit 回填到 `提交说明.md`
+
+> 注意：魔搭网关会拦截**默认 curl UA**，命令行验证 `/health` 时必须带浏览器 UA：
+> `curl -A "Mozilla/5.0 ..." https://<空间地址>/health`。
+> 浏览器 / iframe 内访问不受影响。
+
 ---
 
 ## 5. 数据与持久化
