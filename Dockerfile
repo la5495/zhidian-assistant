@@ -10,6 +10,10 @@ RUN npm run build
 # ---------- 阶段 2：后端运行时 ----------
 FROM python:3.11-slim
 
+# 线上版本自证：构建时注入 commit，/health 与页面可回显
+ARG GIT_SHA=unknown
+ENV GIT_SHA=$GIT_SHA
+
 WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \

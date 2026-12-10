@@ -2,7 +2,7 @@ name: test-build-deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 jobs:
@@ -36,11 +36,12 @@ jobs:
           npm run build
 
       - name: Build docker image
-        run: docker build -t zdmj:${{ github.sha }} .
+        run: docker build --build-arg GIT_SHA=${{ github.sha }} -t zdmj:${{ github.sha }} .
 
   deploy:
     needs: test-build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # 两个分支名都放行，避免「本地是 master、workflow 只监听 main」导致永不触发
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +51,10 @@ jobs:
           MS_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
           MS_STUDIO: ${{ secrets.MODELSCOPE_STUDIO }} # 形如 owner/repo
         run: |
+          if [ -z "${MS_TOKEN}" ] || [ -z "${MS_STUDIO}" ]; then
+            echo "::warning::MODELSCOPE_TOKEN / MODELSCOPE_STUDIO 未配置，跳过自动部署（线上仍需手动更新）"
+            exit 0
+          fi
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git remote add modelscope "https://oauth2:${MS_TOKEN}@www.modelscope.cn/studios/${MS_STUDIO}.git"
@@ -60,5 +65,21 @@ jobs:
           MS_TOKEN: ${{ secrets.MODELSCOPE_TOKEN }}
           MS_STUDIO: ${{ secrets.MODELSCOPE_STUDIO }}
         run: |
+          if [ -z "${MS_TOKEN}" ] || [ -z "${MS_STUDIO}" ]; then
+            echo "::warning::未配置 Secret，跳过触发重建"
+            exit 0
+          fi
           curl -fsS -X POST "https://modelscope.cn/openapi/v1/studios/${MS_STUDIO}/deploy" \
             -H "Authorization: Bearer ${MS_TOKEN}"
+
+      - name: Verify live /health (optional)
+        env:
+          LIVE_URL: ${{ secrets.MODELSCOPE_LIVE_URL }}
+        run: |
+          if [ -z "${LIVE_URL}" ]; then
+            echo "::notice::未配置 MODELSCOPE_LIVE_URL，跳过线上复核"
+            exit 0
+          fi
+          sleep 90
+          curl -fsS "${LIVE_URL}/health" | tee /tmp/health.json
+          grep -q "${GITHUB_SHA:0:7}" /tmp/health.json && echo "线上 commit 已更新" || echo "::warning::线上 commit 未更新，请手动检查"

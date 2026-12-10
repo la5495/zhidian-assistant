@@ -112,6 +112,8 @@ async def parse_resume(text: str) -> dict:
     result = await complete_json(SYSTEM_PROMPT, text[:12000])
     fallback = regex_parse(text)
     if not isinstance(result, dict) or not isinstance(result.get("parsed"), dict):
+        # 模型不可用 / 返回不合法 → 正则兜底，并如实标注来源
+        fallback["parser"] = "regex"
         return fallback
 
     parsed = {f: result["parsed"].get(f) for f in FIELDS}
@@ -130,4 +132,4 @@ async def parse_resume(text: str) -> dict:
     for field, quote in fallback["source_quotes"].items():
         source_quotes.setdefault(field, quote)
 
-    return {"parsed": parsed, "confidence": confidence, "source_quotes": source_quotes}
+    return {"parsed": parsed, "confidence": confidence, "source_quotes": source_quotes, "parser": "llm"}

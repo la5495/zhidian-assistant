@@ -1,5 +1,6 @@
 """对话会话与 SSE 流式接口。"""
 import asyncio
+import logging
 from datetime import date, datetime
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -12,7 +13,10 @@ from ..models import ChatMessage, ChatSession, Job, User
 from ..schemas import ChatIn, SessionIn
 from ..services.chat_service import (
     build_messages,
+    extract_filters,
     fallback_reply,
+    filter_pool,
+    known_city_names,
     pick_recommendations,
     sse,
 )
@@ -20,6 +24,8 @@ from ..services.llm import stream_chat
 from ..services.matching import VERDICT_ORDER, match_job
 from ..services.serializers import job_with_match
 from .profile import get_or_create_profile
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/chat", tags=["chat"])
 
@@ -127,9 +133,27 @@ async def stream(
     profile = get_or_create_profile(db, user)
     jobs = db.query(Job).all()
     matched = [(job, match_job(profile, job)) for job in jobs]
-    matched.sort(key=lambda x: (VERDICT_ORDER.get(x[1]["verdict"], 3), x[0].deadline or date.max))
-    context_jobs = matched[:8]
-    messages = build_messages(profile, context_jobs, history, body.message)
+
+    # 先按这句话抽条件检索，再取前 8 条喂给模型（不再无条件掐前 8）
+    filters = extract_filters(body.message, known_city_names(jobs))
+    pool = filter_pool(matched, filters)
+    if not pool:  # 条件太严召不到，退化成全量，别让模型没数据
+        pool = matched
+        filters = {"cities": [], "types": []}
+    pool.sort(key=lambda x: (VERDICT_ORDER.get(x[1]["verdict"], 3), x[0].deadline or date.max))
+    context_jobs = pool[:8]
+
+    cities_text = "、".join(filters["cities"]) or "不限"
+    types_text = "、".join(filters["types"]) or "不限"
+    header = (
+        f"【检索口径｜内部提示，不要复述这句话】城市={cities_text}；招聘类型={types_text}；"
+        f"符合 {len(pool)} 条，本次列出 {len(context_jobs)} 条。"
+    )
+    if len(pool) > len(context_jobs):
+        rest = len(pool) - len(context_jobs)
+        header += f" 其余 {rest} 条未列出，回答时用“符合的有 {len(pool)} 条，这里先列 {len(context_jobs)} 条”这种自然说法。"
+
+    messages = build_messages(profile, context_jobs, history, body.message, context_header=header)
 
     async def event_generator():
         chunks: list[str] = []
@@ -139,8 +163,16 @@ async def stream(
             async for delta in stream_chat(messages):
                 chunks.append(delta)
                 yield sse("delta", {"text": delta})
-        except Exception:  # noqa: BLE001  模型不可用时走确定性降级
-            text = fallback_reply(profile, matched, body.message)
+        except Exception as exc:  # noqa: BLE001  模型不可用时降级，但必须让前端知道
+            logger.warning("模型调用失败，已降级为规则回复：%s", exc)
+            yield sse(
+                "degraded",
+                {
+                    "reason": "模型服务暂不可用，以下为本地规则回复（不含模型理解能力）",
+                    "detail": str(exc)[:160],
+                },
+            )
+            text = fallback_reply(profile, pool, body.message)
             for i in range(0, len(text), 12):
                 piece = text[i : i + 12]
                 chunks.append(piece)

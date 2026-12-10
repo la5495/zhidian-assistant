@@ -1,5 +1,6 @@
 """对话上下文、系统提示、降级回复与 SSE 工具。"""
 import json
+import re
 from datetime import date
 
 from ..models import Job, Profile
@@ -14,6 +15,9 @@ SYSTEM_PROMPT = """你是「小雁」，职点迷津的 AI 求职助手，服务
 4. 不预测录取概率，不承诺结果；提醒用户以原始公告为准。
 5. 回答使用简体中文，简洁、具体、分点说明，不要输出 Markdown 表格。
 6. 岗位数据中标注为「演示模拟」的是模拟数据，不是职点迷津真实岗位；提到时必须明确说明。
+7. 上下文开头会给出「符合 N 条，本次列出 M 条」。当 M < N 时，用“符合的有 N 条，这里先列 M 条”这种自然说法，
+   不要复述、也不要逐字引用这行内部提示，更不要说出“不能声称”之类的话。
+8. 你只看到被检索出来的岗位，不等于库里只有这些。涉及“某个城市/方向有哪些岗位”时，按第 7 条口径回答。
 """
 
 
@@ -38,7 +42,42 @@ def _profile_text(profile: Profile | None) -> str:
     return "；".join(parts) if parts else "（档案信息较少）"
 
 
-def build_context(jobs: list[tuple[Job, dict]]) -> str:
+def known_city_names(jobs: list[Job]) -> list[str]:
+    """从岗位工作地点里抽出可用城市名（去掉“市”、拆开多地点）。"""
+    names: set[str] = set()
+    for job in jobs:
+        for seg in re.split(r"[,，、/·]", job.location or ""):
+            seg = seg.strip()
+            if 2 <= len(seg) <= 8:
+                names.add(seg.rstrip("市"))
+    return sorted(names)
+
+
+def extract_filters(user_text: str, cities: list[str]) -> dict:
+    """从用户这句话里抽出城市 / 招聘类型，用于先检索再回答（不再掐前 8 条）。"""
+    text = user_text or ""
+    hit = [c for c in cities if c and c in text]
+    types = [t for t in ("校招", "社招", "实习") if t in text]
+    return {"cities": hit, "types": types}
+
+
+def filter_pool(pool: list[tuple[Job, dict]], filters: dict) -> list[tuple[Job, dict]]:
+    """按抽到的条件过滤；没抽到任何条件时原样返回。"""
+    cities = filters.get("cities") or []
+    types = filters.get("types") or []
+    if not cities and not types:
+        return pool
+    out = []
+    for job, match in pool:
+        if cities and not any(c in (job.location or "") for c in cities):
+            continue
+        if types and not any(t in (job.recruit_type or "") for t in types):
+            continue
+        out.append((job, match))
+    return out
+
+
+def build_context(jobs: list[tuple[Job, dict]], header: str = "") -> str:
     lines = []
     for job, match in jobs[:8]:
         reasons = "；".join(
@@ -54,14 +93,14 @@ def build_context(jobs: list[tuple[Job, dict]]) -> str:
             f"数据:{data_label} | 链接:{job.source_url or '无'}"
             + (f" | 关键判定:{reasons}" if reasons else "")
         )
-    return "\n".join(lines) if lines else "（暂无岗位数据）"
+    return "\n".join(([header] if header else []) + lines) if lines else (header or "（暂无岗位数据）")
 
 
-def build_messages(profile: Profile | None, matched_jobs: list[tuple[Job, dict]], history: list[dict], user_text: str) -> list[dict]:
+def build_messages(profile: Profile | None, matched_jobs: list[tuple[Job, dict]], history: list[dict], user_text: str, context_header: str = "") -> list[dict]:
     system = (
         SYSTEM_PROMPT
         + f"\n\n【求职者档案】\n{_profile_text(profile)}"
-        + f"\n\n【当前岗位数据（含系统预判）】\n{build_context(matched_jobs)}"
+        + f"\n\n【当前岗位数据（含系统预判）】\n{build_context(matched_jobs, context_header)}"
     )
     messages = [{"role": "system", "content": system}]
     messages.extend(history)

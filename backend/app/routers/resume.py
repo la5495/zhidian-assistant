@@ -99,6 +99,7 @@ async def upload_resume(
         "parsed": parsed["parsed"],
         "confidence": parsed["confidence"],
         "source_quotes": parsed["source_quotes"],
+        "parser": parsed.get("parser", "regex"),  # llm=模型解析 / regex=规则兜底，前端要如实标注
         "conflicts": _conflicts(profile, parsed["parsed"]),
     }
 

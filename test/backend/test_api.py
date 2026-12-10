@@ -147,3 +147,33 @@ def test_resume_upload_and_confirm(auth_client):
     )
     assert confirm.status_code == 200
     assert confirm.json()["profile"]["major"] == "市场营销"
+
+
+def test_chat_degraded_is_visible(auth_client):
+    """没有模型 key 时必须显式发 degraded 事件，而不是静默换成模板回复。"""
+    resp = auth_client.post("/api/chat/stream", json={"message": "你好"})
+    assert resp.status_code == 200
+    assert "event: degraded" in resp.text
+    assert "本地规则回复" in resp.text
+
+
+def test_resume_reports_parser_source(auth_client):
+    """简历解析必须告诉前端这次是模型解析还是正则兜底。"""
+    doc = Document()
+    doc.add_paragraph("林晓")
+    doc.add_paragraph("专业：市场营销")
+    buf = BytesIO()
+    doc.save(buf)
+    resp = auth_client.post(
+        "/api/resume/upload",
+        files={
+            "file": (
+                "parser.docx",
+                buf.getvalue(),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        },
+    )
+    assert resp.status_code == 200, resp.text
+    # 测试环境无模型 key，应标记为 regex
+    assert resp.json()["parser"] == "regex"

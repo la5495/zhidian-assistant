@@ -12,6 +12,7 @@ const messages = ref([])
 const input = ref('')
 const sending = ref(false)
 const error = ref('')
+const degraded = ref('')
 const messagesEl = ref(null)
 
 const quickPrompts = [
@@ -62,6 +63,7 @@ async function loadSessions() {
 
 async function openSession(id) {
   currentSessionId.value = id
+  degraded.value = ''
   const data = await api(`/chat/sessions/${id}/messages`)
   messages.value = (data.items || []).map((m) => ({
     role: m.role,
@@ -75,6 +77,7 @@ async function openSession(id) {
 function newChat() {
   currentSessionId.value = null
   error.value = ''
+  degraded.value = ''
   welcome()
 }
 
@@ -83,6 +86,7 @@ async function send(text) {
   if (!content || sending.value) return
   input.value = ''
   error.value = ''
+  degraded.value = ''
   sending.value = true
 
   messages.value.push({ role: 'user', content, jobs: [], streaming: false })
@@ -99,6 +103,11 @@ async function send(text) {
         },
         delta: (data) => {
           assistant.content += data.text || ''
+          scrollSoon()
+        },
+        degraded: (data) => {
+          degraded.value = data.reason || '模型服务暂不可用，当前为本地规则回复。'
+          assistant.degraded = true
           scrollSoon()
         },
         jobs: (data) => {
@@ -178,6 +187,10 @@ onMounted(async () => {
         <span class="chip line">数据来自职点迷津</span>
       </div>
 
+      <p v-if="degraded" class="alert warn" style="margin: 0 1.2rem 0.6rem">
+        {{ degraded }}——回答内容为规则匹配结果，不是模型对话；数据判定仍然有效。
+      </p>
+
       <div ref="messagesEl" class="messages">
         <div v-for="(m, i) in messages" :key="i" class="msg" :class="m.role === 'user' ? 'user' : 'ai'">
           <div class="avatar" :class="m.role === 'user' ? 'me' : 'ai'">
@@ -194,6 +207,9 @@ onMounted(async () => {
               <div v-if="m.jobs?.length" class="chat-jobs">
                 <JobCard v-for="job in m.jobs" :key="job.id" :job="job" compact />
               </div>
+              <p v-if="m.degraded" class="small muted" style="margin: 0.55rem 0 0">
+                本条为规则回复（模型服务不可用），非模型生成。
+              </p>
             </template>
           </div>
         </div>

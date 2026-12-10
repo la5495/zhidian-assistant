@@ -40,6 +40,7 @@ const loading = ref(false)
 const saving = ref(false)
 const error = ref('')
 const message = ref('')
+const parserSource = ref('llm')
 const dragging = ref(false)
 
 const parsedCount = computed(
@@ -136,7 +137,11 @@ async function upload(file) {
     fd.append('file', file)
     const data = await api('/resume/upload', { method: 'POST', body: fd })
     applyResult(data)
-    message.value = `已解析「${data.filename}」，请核对下方字段。`
+    parserSource.value = data.parser || 'llm'
+    message.value =
+      parserSource.value === 'regex'
+        ? `已用规则解析「${data.filename}」（模型暂不可用），请逐字段核对。`
+        : `已解析「${data.filename}」，请核对下方字段。`
   } catch (e) {
     error.value = e.message
   } finally {

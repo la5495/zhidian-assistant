@@ -1,4 +1,5 @@
 """FastAPI 应用入口。"""
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -80,7 +81,12 @@ app.include_router(chat.router)
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "version": settings.app_version}
+    """健康检查：带 commit，用来证明线上跑的是哪个提交。"""
+    return {
+        "status": "ok",
+        "version": settings.app_version,
+        "commit": os.getenv("GIT_SHA", "dev"),
+    }
 
 
 # 生产环境：托管前端构建产物（backend/static）
