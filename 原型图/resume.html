@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>简历解析 · 职点迷津 AI 求职助手</title>
+<link rel="stylesheet" href="assets/style.css" />
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">职</span>
+      <span class="brand-text"><b>职点迷津</b><span>AI JOB ASSISTANT</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">原型总览</a>
+      <a href="chat.html">智能对话</a>
+      <a href="jobs.html">找岗位</a>
+      <a href="resume.html">我的简历</a>
+      <a href="job-detail.html">岗位详情</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-user"><span class="nav-avatar">林</span><span>林晓</span></div>
+  </div>
+</header>
+
+<main class="wrap" style="padding:2.4rem 0 4rem">
+  <div class="section-head" style="margin-bottom:1.4rem">
+    <div>
+      <span class="eyebrow">Resume parsing</span>
+      <h1 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">简历解析与核对</h1>
+      <p class="muted" style="margin:.4rem 0 0">解析结果逐项可改、可回到原文。你确认后的信息才会参与资格匹配。</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="chat.html">返回对话</a>
+  </div>
+
+  <div class="resume-layout">
+    <!-- 左：上传 + 简历原文 -->
+    <section>
+      <div class="dropzone" data-dropzone>
+        <div class="icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </div>
+        <b>拖拽简历到这里，或点击上传</b>
+        <p class="small muted" style="margin:.4rem 0 0">支持 PDF / DOCX，单个文件不超过 10MB</p>
+        <p class="small" data-filename style="margin:.5rem 0 0;color:var(--jade)">已选择：林晓-市场营销-2026届.pdf</p>
+        <input type="file" data-file accept=".pdf,.docx" hidden />
+      </div>
+
+      <article class="doc">
+        <h3><span class="hl" data-key="name">林晓</span></h3>
+        <div class="doc-meta">求职意向：市场营销 / 运营 · 期望城市：<span class="hl" data-key="city">上海、杭州</span></div>
+
+        <p><b>教育背景</b></p>
+        <p><span class="hl" data-key="school">上海大学</span> · <span class="hl" data-key="major">市场营销</span> · <span class="hl" data-key="degree">本科</span></p>
+        <p>2022.09 – <span class="hl" data-key="graduation">预计 2026 年 6 月毕业</span> · GPA 3.6/4.0</p>
+
+        <p><b>技能证书</b></p>
+        <p><span class="hl" data-key="language">CET-6 562 分</span> · 熟练使用 Excel / SQL / 抖音电商后台</p>
+
+        <p><b>实习经历</b></p>
+        <p>2025.07 – 2025.09 · 某消费品牌 新媒体运营实习生：负责小红书账号内容策划，单篇最高点赞 1.2 万。</p>
+        <p>2024.09 – 2025.01 · 校园招聘社团 负责人：组织 3 场企业宣讲，覆盖 600+ 学生。</p>
+
+        <p><b>自我评价</b></p>
+        <p>对消费品与内容运营有热情，数据敏感，能快速上手新平台。</p>
+      </article>
+    </section>
+
+    <!-- 右：解析结果 -->
+    <section>
+      <div class="panel-head">
+        <h2>解析结果</h2>
+        <div class="parse-progress">
+          <div class="ring" style="width:44px;height:44px">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(16,36,63,.1)" stroke-width="4"></circle>
+              <circle data-progress cx="22" cy="22" r="18" fill="none" stroke="var(--jade)" stroke-width="4" stroke-linecap="round"></circle>
+            </svg>
+            <span class="val" style="font-size:.66rem" data-progress-val>0%</span>
+          </div>
+          <span>解析完成</span>
+        </div>
+      </div>
+
+      <div class="conflict-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div><b>发现 1 处待确认：</b>档案中意向城市为「上海」，简历中为「上海、杭州」。保持简历值，不自动覆盖档案，请确认。</div>
+      </div>
+
+      <div class="parse-list">
+        <div class="parse-row" data-key="name">
+          <span class="k">姓名</span>
+          <span class="v"><input value="林晓" aria-label="姓名" /></span>
+          <span class="conf high"><i></i>高</span>
+        </div>
+        <div class="parse-row" data-key="degree">
+          <span class="k">学历</span>
+          <span class="v"><input value="本科" aria-label="学历" /></span>
+          <span class="conf high"><i></i>高</span>
+        </div>
+        <div class="parse-row" data-key="school">
+          <span class="k">学校</span>
+          <span class="v"><input value="上海大学" aria-label="学校" /></span>
+          <span class="conf high"><i></i>高</span>
+        </div>
+        <div class="parse-row" data-key="major">
+          <span class="k">专业</span>
+          <span class="v"><input value="市场营销" aria-label="专业" /></span>
+          <span class="conf high"><i></i>高</span>
+        </div>
+        <div class="parse-row" data-key="graduation">
+          <span class="k">毕业时间</span>
+          <span class="v"><input value="2026-06（应届）" aria-label="毕业时间" /></span>
+          <span class="conf mid"><i></i>中</span>
+        </div>
+        <div class="parse-row" data-key="city">
+          <span class="k">意向城市</span>
+          <span class="v"><input value="上海 / 杭州" aria-label="意向城市" /></span>
+          <span class="conf mid"><i></i>中</span>
+        </div>
+        <div class="parse-row" data-key="language">
+          <span class="k">外语</span>
+          <span class="v"><input value="CET-6 · 562" aria-label="外语" /></span>
+          <span class="conf high"><i></i>高</span>
+        </div>
+        <div class="parse-row" data-key="political">
+          <span class="k">政治面貌</span>
+          <span class="v"><input value="未提及，请补充" aria-label="政治面貌" /></span>
+          <span class="conf low"><i></i>低</span>
+        </div>
+        <div class="parse-row" data-key="fresh">
+          <span class="k">应届身份</span>
+          <span class="v"><input value="应届（2026 届）" aria-label="应届身份" /></span>
+          <span class="conf high"><i></i>高</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="jobs.html">确认并开始匹配
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn btn-ghost" type="button" data-dropzone>重新上传</button>
+      </div>
+      <p class="small muted" style="margin-top:.8rem">
+        提示：点击左侧任意高亮字段与右侧字段，可互相定位核对原文。
+      </p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

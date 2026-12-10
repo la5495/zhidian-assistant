@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>智能对话 · 职点迷津 AI 求职助手</title>
+<link rel="stylesheet" href="assets/style.css" />
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">职</span>
+      <span class="brand-text"><b>职点迷津</b><span>AI JOB ASSISTANT</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">原型总览</a>
+      <a href="chat.html">智能对话</a>
+      <a href="jobs.html">找岗位</a>
+      <a href="resume.html">我的简历</a>
+      <a href="job-detail.html">岗位详情</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-user">
+      <span class="nav-avatar">林</span>
+      <span>林晓</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+  <!-- 左侧会话 -->
+  <aside class="chat-side">
+    <div class="side-head">
+      <b>我的对话</b>
+      <span class="chip gold">3</span>
+    </div>
+    <button class="side-new" type="button">＋ 新建对话</button>
+    <div class="session active">求职咨询：能报哪些岗位？<small>刚刚 · 2 条推荐</small></div>
+    <div class="session">简历优化建议<small>昨天</small></div>
+    <div class="session">上海 vs 杭州怎么选<small>12-07</small></div>
+    <div class="side-user">
+      <span class="nav-avatar">林</span>
+      <div><b>林晓</b><small class="muted" style="display:block;font-size:.72rem">市场营销 · 本科 · 2026 届</small></div>
+    </div>
+  </aside>
+
+  <!-- 主对话区 -->
+  <section class="chat-main">
+    <div class="chat-top">
+      <div class="who">
+        <span class="avatar ai">雁</span>
+        <div>
+          <b>小雁<span class="hide-sm"> · AI 求职助手</span></b>
+          <div class="status">在线 · 已读取你的档案</div>
+        </div>
+      </div>
+      <span class="chip line">数据快照 2026-12-09</span>
+    </div>
+
+    <div class="messages" id="chatMessages">
+      <div class="msg ai">
+        <div class="avatar ai">雁</div>
+        <div class="bubble">
+          <p><span data-stream="你好，我是小雁。我会先看你的档案，再逐条核对岗位的硬性条件——能报的、要确认的、不能报的，我都会说清楚，并且告诉你依据在哪。"></span></p>
+          <span class="citation" data-quote="小雁的回答会引用职点迷津岗位原文与你的简历原文，不会编造。">可信原则：结论附原文</span>
+        </div>
+      </div>
+
+      <div class="msg user">
+        <div class="avatar me">我</div>
+        <div class="bubble">我是市场营销本科，2026 届，想去上海或杭州，帮我看看能报什么岗位？</div>
+      </div>
+
+      <div class="msg ai">
+        <div class="avatar ai">雁</div>
+        <div class="bubble">
+          <p>我按你的档案逐条核对了 <span class="u-strong">学历、专业、招聘对象、城市</span>。结论分三态，没有把握的不会硬判。</p>
+
+          <div class="msg-job in">
+            <div class="row">
+              <div>
+                <h4>达人运营实习生 - 抖音电商运营</h4>
+                <div class="comp">抖音 · 民营企业 · 上海 / 杭州</div>
+              </div>
+              <span class="verdict eligible"><span class="dot"></span>可报名</span>
+            </div>
+            <div class="job-meta">
+              <span class="chip">本科在读</span>
+              <span class="chip gold">市场营销</span>
+              <span class="chip">实习</span>
+            </div>
+            <div class="evi">岗位原文：本科及以上学历在读, 电商, 市场营销, 数据分析, 新传</div>
+            <div class="actions">
+              <a class="btn btn-sm btn-ghost" href="job-detail.html">查看依据</a>
+              <a class="btn btn-sm btn-primary" href="job-detail.html">岗位详情</a>
+            </div>
+          </div>
+
+          <div class="msg-job in">
+            <div class="row">
+              <div>
+                <h4>项目经理</h4>
+                <div class="comp">杭州水处理技术研究开发中心 · 央企 · 杭州</div>
+              </div>
+              <span class="verdict uncertain"><span class="dot"></span>需确认</span>
+            </div>
+            <div class="job-meta">
+              <span class="chip">本科</span>
+              <span class="chip">社招</span>
+              <span class="chip">专业未明确</span>
+            </div>
+            <div class="evi">岗位未明确专业要求，且未说明是否接受应届。我不替你猜，建议点开原文或向招聘方确认。</div>
+            <div class="actions">
+              <a class="btn btn-sm btn-ghost" href="job-detail.html">查看依据</a>
+              <a class="btn btn-sm btn-primary" href="job-detail.html">岗位详情</a>
+            </div>
+          </div>
+
+          <p style="margin-top:.8rem">另外，「法务副经理」要求法律专业、社招，你两条都不满足，<b>不建议投递</b>。需要我把这三个岗位按截止时间排个优先级吗？</p>
+          <span class="citation" data-quote="岗位数据采集时间：2026-12-09；每条结论均附岗位原文片段。">数据来源 · 职点迷津</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick" aria-label="快捷提问">
+      <button type="button" data-prompt="帮我按截止时间排一下优先级">按截止时间排优先级</button>
+      <button type="button" data-prompt="我的简历还缺什么？">简历还缺什么</button>
+      <button type="button" data-prompt="上海和杭州的岗位各有多少？">城市岗位对比</button>
+      <button type="button" data-prompt="有哪些岗位是不能报的，为什么？">为什么不能报</button>
+    </div>
+
+    <div class="composer">
+      <input class="input" id="chatInput" placeholder="问问小雁：我能报哪些岗位？为什么？" autocomplete="off" />
+      <button class="send" id="chatSend" type="button" aria-label="发送">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 右侧档案 -->
+  <aside class="chat-rail">
+    <div class="rail-card">
+      <h4>档案完整度</h4>
+      <div style="display:flex;align-items:center;gap:.9rem;margin-top:.6rem">
+        <div class="ring">
+          <svg width="54" height="54" viewBox="0 0 54 54">
+            <circle cx="27" cy="27" r="24" fill="none" stroke="rgba(16,36,63,.1)" stroke-width="5"></circle>
+            <circle cx="27" cy="27" r="24" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="21"></circle>
+          </svg>
+          <span class="val">86%</span>
+        </div>
+        <div class="small muted">补全「政治面貌」和「生源地」后，匹配会更准。</div>
+      </div>
+      <div style="margin-top:.7rem">
+        <div class="kv"><span>学历</span><b>本科</b></div>
+        <div class="kv"><span>专业</span><b>市场营销</b></div>
+        <div class="kv"><span>毕业</span><b>2026-06 · 应届</b></div>
+        <div class="kv"><span>意向城市</span><b>上海 / 杭州</b></div>
+        <div class="kv"><span>外语</span><b>CET-6（562）</b></div>
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <h4>简历</h4>
+      <p class="small muted" style="margin:.4rem 0 .7rem">已解析 9 个字段，其中 2 个待确认。</p>
+      <a class="btn btn-ghost btn-sm btn-block" href="resume.html">核对解析结果</a>
+    </div>
+
+    <div class="rail-card">
+      <h4>可信提示</h4>
+      <p class="trust-note">
+        <b>结论有证据：</b>每条“可报名”都附岗位原文片段。<br>
+        <b>不确定就直说：</b>信息缺失时标记“需确认”。<br>
+        <b>数据可溯源：</b>岗位带原始链接与采集时间。
+      </p>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

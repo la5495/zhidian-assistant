@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>登录 · 职点迷津 AI 求职助手</title>
+<link rel="stylesheet" href="assets/style.css" />
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">职</span>
+      <span class="brand-text"><b>职点迷津</b><span>AI JOB ASSISTANT</span></span>
+    </a>
+    <div class="nav-spacer"></div>
+    <a class="btn btn-ghost btn-sm" href="index.html">返回原型总览</a>
+  </div>
+</header>
+
+<main class="auth">
+  <section class="auth-left">
+    <div>
+      <span class="eyebrow" style="color:rgba(247,242,232,.65)">Decide with evidence</span>
+      <div class="auth-quote" style="margin-top:1rem">
+        求职不是<em>信息战</em>，<br>是<em>决策战</em>。
+      </div>
+      <p class="auth-sub" style="margin-top:1.2rem">
+        职点迷津帮你把「能不能报」讲清楚：学历、专业、应届身份、截止时间逐条核对，
+        每条结论都回到岗位原文。
+      </p>
+    </div>
+    <div class="auth-seal">
+      <div class="big-seal">可核验</div>
+      <p class="small" style="color:rgba(247,242,232,.55);margin-top:1rem">
+        数据来自职点迷津公开岗位 · 结论附原文证据
+      </p>
+    </div>
+  </section>
+
+  <section class="auth-right">
+    <div class="auth-card">
+      <span class="eyebrow">Welcome</span>
+      <h1 data-auth-title>欢迎回来</h1>
+      <p class="muted small" style="margin:.2rem 0 0">登录后继续你的求职档案与对话记录。</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="active" data-tab="login" type="button">登录</button>
+        <button data-tab="register" type="button">注册</button>
+      </div>
+
+      <form data-auth-form novalidate>
+        <div class="field">
+          <label for="username">登录邮箱 / 用户名</label>
+          <div class="input-wrap">
+            <input class="input" id="username" name="username" type="text" placeholder="例如 remind" autocomplete="username" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <div class="input-wrap">
+            <input class="input" id="password" name="password" type="password" placeholder="至少 6 位" autocomplete="current-password" />
+            <button class="eye" type="button" data-eye aria-label="显示密码">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row">
+          <label class="check"><input type="checkbox" checked /> 记住此账号</label>
+          <a href="#" onclick="return false" style="color:var(--ink-700)">忘记密码？</a>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" data-auth-submit>登 录</button>
+        <div class="form-msg" aria-live="polite"></div>
+      </form>
+
+      <div class="demo-hint">
+        评审体验账号：<code>remind</code> / <code>123456</code>（点击登录即可进入）
+      </div>
+
+      <p class="auth-foot">
+        登录即表示同意 <a href="#" onclick="return false" style="text-decoration:underline">用户协议</a> 与
+        <a href="#" onclick="return false" style="text-decoration:underline">隐私政策</a>。
+      </p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

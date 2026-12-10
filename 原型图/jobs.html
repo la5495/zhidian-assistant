@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>岗位推荐 · 职点迷津 AI 求职助手</title>
+<link rel="stylesheet" href="assets/style.css" />
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">职</span>
+      <span class="brand-text"><b>职点迷津</b><span>AI JOB ASSISTANT</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">原型总览</a>
+      <a href="chat.html">智能对话</a>
+      <a href="jobs.html">找岗位</a>
+      <a href="resume.html">我的简历</a>
+      <a href="job-detail.html">岗位详情</a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-user"><span class="nav-avatar">林</span><span>林晓 · 2026 届</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="jobs-head">
+    <span class="eyebrow">Matched for you</span>
+    <h1>为你匹配的岗位</h1>
+    <p class="muted" style="margin:.4rem 0 0">基于档案：市场营销 · 本科 · 2026 届 · 意向上海 / 杭州。每条结论都附岗位原文。</p>
+
+    <div class="toolbar">
+      <input class="input" data-search placeholder="搜索岗位 / 公司，例如：运营、抖音" aria-label="搜索岗位" />
+      <div class="filters">
+        <button class="filter-chip active" data-filter="all" type="button">全部</button>
+        <button class="filter-chip" data-filter="eligible" type="button">可报名</button>
+        <button class="filter-chip" data-filter="uncertain" type="button">需确认</button>
+        <button class="filter-chip" data-filter="ineligible" type="button">不可报名</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="resume.html" style="margin-left:auto">修改档案</a>
+    </div>
+
+    <div class="jobs-stats">
+      <span>当前展示 <b><span data-shown>6</span></b> 个岗位</span>
+      <span>可报名 <b>1</b></span>
+      <span>需确认 <b>1</b></span>
+      <span>不可报名 <b>4</b></span>
+      <span class="muted">数据快照 2026-12-09</span>
+    </div>
+  </div>
+
+  <div class="job-grid" data-job-grid>
+    <article class="job-card" data-job data-verdict="eligible">
+      <header>
+        <div>
+          <div class="job-title">达人运营实习生 - 抖音电商运营</div>
+          <div class="job-company">抖音 <span class="chip line">民营企业</span></div>
+        </div>
+        <span class="stamp eligible">可报名</span>
+      </header>
+      <div class="job-meta">
+        <span class="chip">上海 / 杭州</span>
+        <span class="chip gold">市场营销</span>
+        <span class="chip">本科在读 · 实习</span>
+      </div>
+      <div class="evi small" style="margin-top:.7rem;color:var(--ink-600);background:rgba(193,154,61,.08);border-left:2px solid var(--gold);padding:.4rem .6rem;border-radius:4px">
+        原文：本科及以上学历在读，市场营销 / 电商 / 数据分析 / 新传。
+      </div>
+      <div class="job-foot">
+        <span>无固定截止 · 采集 12-09</span>
+        <a class="link" href="job-detail.html">查看依据 →</a>
+      </div>
+    </article>
+
+    <article class="job-card" data-job data-verdict="uncertain">
+      <header>
+        <div>
+          <div class="job-title">项目经理</div>
+          <div class="job-company">杭州水处理技术研究开发中心 <span class="chip line">央企</span></div>
+        </div>
+        <span class="stamp uncertain">需确认</span>
+      </header>
+      <div class="job-meta">
+        <span class="chip">杭州</span>
+        <span class="chip">本科</span>
+        <span class="chip">社招</span>
+      </div>
+      <div class="evi small" style="margin-top:.7rem;color:#7c5310;background:#fbf1dc;border-left:2px solid var(--amber);padding:.4rem .6rem;border-radius:4px">
+        岗位未明确专业要求，也未说明是否接受应届，需向招聘方确认。
+      </div>
+      <div class="job-foot">
+        <span>截止 2027-03-09 · 采集 12-09</span>
+        <a class="link" href="job-detail.html">查看依据 →</a>
+      </div>
+    </article>
+
+    <article class="job-card" data-job data-verdict="ineligible">
+      <header>
+        <div>
+          <div class="job-title">法务副经理</div>
+          <div class="job-company">上海实业(集团)有限公司 <span class="chip line">国企</span></div>
+        </div>
+        <span class="stamp ineligible">不可报名</span>
+      </header>
+      <div class="job-meta">
+        <span class="chip">北京</span>
+        <span class="chip">本科</span>
+        <span class="chip">社招 · 法律</span>
+      </div>
+      <div class="evi small" style="margin-top:.7rem;color:#8d3a31;background:#fbe9e6;border-left:2px solid var(--crimson);padding:.4rem .6rem;border-radius:4px">
+        不满足：专业为法律；岗位为社招，应届不符合。
+      </div>
+      <div class="job-foot">
+        <span>截止 2026-12-31 · 采集 12-09</span>
+        <a class="link" href="job-detail.html">查看原因 →</a>
+      </div>
+    </article>
+
+    <article class="job-card" data-job data-verdict="ineligible">
+      <header>
+        <div>
+          <div class="job-title">食安管理岗</div>
+          <div class="job-company">蜜雪冰城 <span class="chip line">民营企业</span></div>
+        </div>
+        <span class="stamp ineligible">不可报名</span>
+      </header>
+      <div class="job-meta">
+        <span class="chip">郑州</span>
+        <span class="chip">本科</span>
+        <span class="chip">社招 · 食品类</span>
+      </div>
+      <div class="evi small" style="margin-top:.7rem;color:#8d3a31;background:#fbe9e6;border-left:2px solid var(--crimson);padding:.4rem .6rem;border-radius:4px">
+        不满足：专业要求食品科学与工程等；岗位为社招。
+      </div>
+      <div class="job-foot">
+        <span>无固定截止 · 采集 12-09</span>
+        <a class="link" href="job-detail.html">查看原因 →</a>
+      </div>
+    </article>
+
+    <article class="job-card" data-job data-verdict="ineligible">
+      <header>
+        <div>
+          <div class="job-title">车间班长岗</div>
+          <div class="job-company">内蒙古蒙牛乳业(集团) <span class="chip line">央企</span></div>
+        </div>
+        <span class="stamp ineligible">不可报名</span>
+      </header>
+      <div class="job-meta">
+        <span class="chip">呼和浩特</span>
+        <span class="chip">大专</span>
+        <span class="chip">社招</span>
+      </div>
+      <div class="evi small" style="margin-top:.7rem;color:#8d3a31;background:#fbe9e6;border-left:2px solid var(--crimson);padding:.4rem .6rem;border-radius:4px">
+        不满足：招聘对象为社招；工作地点与意向城市不符。
+      </div>
+      <div class="job-foot">
+        <span>今日截止 · 采集 12-09</span>
+        <a class="link" href="job-detail.html">查看原因 →</a>
+      </div>
+    </article>
+
+    <article class="job-card" data-job data-verdict="ineligible">
+      <header>
+        <div>
+          <div class="job-title">资深质量工程师</div>
+          <div class="job-company">招商局船舶工业集团 <span class="chip line">央企</span></div>
+        </div>
+        <span class="stamp ineligible">不可报名</span>
+      </header>
+      <div class="job-meta">
+        <span class="chip">南通</span>
+        <span class="chip">本科</span>
+        <span class="chip">社招 · 工科</span>
+      </div>
+      <div class="evi small" style="margin-top:.7rem;color:#8d3a31;background:#fbe9e6;border-left:2px solid var(--crimson);padding:.4rem .6rem;border-radius:4px">
+        不满足：专业要求工科 / 审计 / 合规；岗位为社招。
+      </div>
+      <div class="job-foot">
+        <span>截止 2027-12-31 · 采集 12-09</span>
+        <a class="link" href="job-detail.html">查看原因 →</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" style="margin-top:1.2rem">
+    没有更多岗位了。当前为公开数据快照（54 条），完整岗位库需登录职点迷津后补采。
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:3rem">
+  <div class="wrap footer-inner">
+    <div>© 2026 职点迷津 AI 求职助手 · 原型演示</div>
+    <div class="mono small">MATCHED BY HARD CONSTRAINTS · EVIDENCE ATTACHED</div>
+  </div>
+</footer>
+</body>
+</html>

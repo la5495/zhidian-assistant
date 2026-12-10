@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 环境与数据
+backend/.env
+backend/app.db
+backend/uploads/
+backend/static/
+*.sqlite3
+
+# 前端
+node_modules/
+front/dist/
+front/node_modules/
+.vite/
+
+# 测试产物
+test/.pw-browsers/
+test/_diag/
+
+# 系统
+.DS_Store
+Thumbs.db
